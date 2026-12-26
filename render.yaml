@@ -1,0 +1,47 @@
+# Setup for Render (render.com). In Render choose New > Blueprint and pick this
+# repository. It asks for every value marked "sync: false".
+
+services:
+  # BACKEND
+  - type: web
+    name: nishulk-sewa-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: nishulk-sewa/backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      # Address of the website below, e.g. https://nishulk-sewa.onrender.com
+      - key: CLIENT_URL
+        sync: false
+
+  # WEBSITE
+  - type: web
+    name: nishulk-sewa
+    runtime: static
+    rootDir: nishulk-sewa/frontend
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./dist
+    routes:
+      # Lets people open or refresh pages such as /cases
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: nishulk-sewa-api
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: VITE_DEMO
+        value: "true"

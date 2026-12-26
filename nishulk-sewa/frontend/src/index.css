@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #17302f;
+    background: #ffffff;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input,
+  select,
+  textarea {
+    outline: none;
+  }
+
+  input:not([type="range"]):focus,
+  select:focus,
+  textarea:focus {
+    border-color: #0f5c63;
+    box-shadow: 0 0 0 3px rgba(15, 92, 99, 0.18);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #f4aa35;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #fbdca6;
+    color: #17302f;
+  }
+
+  dialog::backdrop {
+    background: rgba(10, 63, 69, 0.72);
+  }
+}
+
+@layer components {
+  /* Wide, confident headlines. Same family as the body, stretched. */
+  .headline {
+    @apply font-sans font-semibold text-ink;
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+    line-height: 1.12 !important;
+    text-wrap: balance;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center text-base font-semibold leading-tight transition-colors duration-150 disabled:opacity-60;
+  }
+
+  .btn-river {
+    @apply btn bg-river text-white hover:bg-river-deep;
+  }
+
+  .btn-marigold {
+    @apply btn bg-marigold text-ink hover:bg-marigold-deep;
+  }
+
+  .btn-line {
+    @apply btn border border-line bg-white text-ink hover:border-river hover:text-river;
+  }
+
+  .link {
+    @apply font-semibold text-river underline decoration-river/40 underline-offset-4 transition-colors hover:decoration-river;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[15px] font-semibold text-ink;
+  }
+
+  .hint {
+    @apply mt-1.5 text-sm text-ink-faint;
+  }
+
+  .field {
+    @apply min-h-[50px] w-full rounded-lg border border-[#A9BFBC] bg-white px-3.5 py-3 text-base text-ink transition placeholder:text-[#647775] hover:border-river;
+  }
+
+  .notice-error {
+    @apply flex items-start gap-2.5 rounded-lg bg-[#FBECEA] px-4 py-3 text-[15px] text-[#7F231F];
+  }
+}
+
+/* Then / now picture */
+@keyframes sweepIn {
+  from {
+    --split: 88%;
+  }
+  to {
+    --split: 50%;
+  }
+}
+
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+.then-now {
+  --split: 50%;
+}
+
+.then-now[data-intro="true"] {
+  animation: sweepIn 1.6s cubic-bezier(0.3, 0, 0.1, 1) 0.4s both;
+}
+
+.then-now input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  touch-action: pan-y;
+}
+
+.then-now input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 56px;
+  height: 100vh;
+}
+
+.then-now input[type="range"]::-moz-range-thumb {
+  width: 56px;
+  height: 100vh;
+  border: 0;
+  background: transparent;
+}
+
+.then-now input[type="range"]::-moz-range-track {
+  background: transparent;
+}
+
+.then-now input[type="range"]:focus-visible ~ .handle span {
+  outline: 3px solid #f4aa35;
+  outline-offset: 3px;
+}
+
+/* Small entrances for things a person opens */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-scaleUp,
+dialog[open] {
+  animation: scaleUp 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

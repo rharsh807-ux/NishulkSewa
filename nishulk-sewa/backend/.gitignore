@@ -1,0 +1,8 @@
+# ID proofs. Never commit these.
+private/
+
+.env
+node_modules/
+
+# Photos people upload
+uploads/
